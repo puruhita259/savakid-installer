@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pasang SavaKid Jr</title>
+  <style>
+    :root {
+      --bg: #f5f6f2;
+      --surface: #ffffff;
+      --subtle: #f2f4ef;
+      --border: rgba(14, 26, 22, 0.10);
+      --text: #141c19;
+      --muted: #55625d;
+      --accent: #0e5a4f;
+      --accent-soft: #e6f4f1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101413;
+        --surface: #181f1d;
+        --subtle: #1e2825;
+        --border: rgba(241, 245, 243, 0.10);
+        --text: #f1f5f3;
+        --muted: #9eb0a8;
+        --accent: #34d399;
+        --accent-soft: #132d27;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .mark {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    p.sub {
+      margin: 0 0 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .code-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .code-box strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 0;
+      background: #0e5a4f;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .steps {
+      margin: 20px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .steps div { margin-bottom: 6px; }
+    .meta {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M12 8v7"/><path d="m9 12 3 3 3-3"/>
+      </svg>
+    </div>
+    <h1>Pasang SavaKid Jr</h1>
+    <p class="sub">Gunakan Penginstal resmi agar izin Aksesibilitas dan Notifikasi langsung aktif tanpa Pengaturan Terbatas di Android 13–15.</p>
+
+    <div id="codeBox" class="code-box">
+      Kode keluarga tersalin otomatis
+      <strong id="codeVal">000-000</strong>
+    </div>
+
+    <a id="downloadBtn" class="btn" href="/installer/savakid-jr-installer.apk">Unduh Penginstal SavaKid Jr</a>
+
+    <div class="steps">
+      <div>1. Buka file <strong>savakid-jr-installer.apk</strong> yang selesai diunduh</div>
+      <div>2. Ketuk <strong>Pasang</strong> — Penginstal akan menyiapkan SavaKid Jr otomatis</div>
+      <div>3. Ikuti panduan izin 1 halaman hingga selesai</div>
+    </div>
+    <div class="meta">Distribusi resmi Cloudflare CDN · savakidapp.com</div>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get("code") || "").replace(/\D/g, "").slice(0, 6);
+      if (raw.length === 6) {
+        var fmt = raw.slice(0, 3) + "-" + raw.slice(3);
+        document.getElementById("codeVal").textContent = fmt;
+        document.getElementById("codeBox").style.display = "block";
+        var copyCode = function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fmt).catch(function () {});
+          }
+        };
+        copyCode();
+        document.getElementById("downloadBtn").addEventListener("click", copyCode);
+      }
+    })();
+  </script>
+</body>
+</html>
