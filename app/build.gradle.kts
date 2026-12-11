@@ -22,7 +22,7 @@ android {
         val fallbackUrl = (System.getenv("SAVAKID_FALLBACK_MANIFEST_URL")
             ?: (project.findProperty("savakid.fallback.manifest.url") as? String))
             ?.takeIf { it.isNotBlank() }
-            ?: "https://parentguard-cloud.pg-core.workers.dev/api/releases/latest?app_type=child"
+            ?: "https://api.savakidapp.com/api/releases/latest?app_type=child"
 
         buildConfigField("String", "R2_MANIFEST_URL", "\"$manifestUrl\"")
         buildConfigField("String", "FALLBACK_MANIFEST_URL", "\"$fallbackUrl\"")
