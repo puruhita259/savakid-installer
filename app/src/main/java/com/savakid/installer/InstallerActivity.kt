@@ -434,7 +434,7 @@ class InstallerActivity : AppCompatActivity() {
             if (runCatching { startActivity(deepLink) }.isSuccess) return
         }
 
-        val candidates = listOf("com.savakid.child", "id.parentguard")
+        val candidates = listOf("com.savakidapp.jr", "id.parentguard")
         for (pkg in candidates) {
             val launch = packageManager.getLaunchIntentForPackage(pkg)
             if (launch != null) {

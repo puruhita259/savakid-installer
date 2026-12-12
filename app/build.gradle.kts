@@ -8,7 +8,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.savakid.installer"
+        applicationId = "com.savakidapp.installer"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
