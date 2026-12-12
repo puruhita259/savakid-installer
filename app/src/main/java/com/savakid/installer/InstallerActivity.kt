@@ -204,8 +204,8 @@ class InstallerActivity : AppCompatActivity() {
         val raw = incoming?.data?.getQueryParameter("code")
             ?: incoming?.getStringExtra("code")
             ?: return
-        val digits = raw.filter { it.isDigit() }.take(6)
-        if (digits.length == 6) {
+        val digits = raw.filter { it.isLetterOrDigit() }.uppercase()
+        if (digits.length in 6..16) {
             detectedPairingCode = digits
         }
     }
@@ -217,19 +217,19 @@ class InstallerActivity : AppCompatActivity() {
             val text = cm.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString().orEmpty()
             if (text.isBlank()) return
             // I3: Hanya baca kode jika formatnya cocok tautan SavaKid atau 6 digit (XXX-XXX / XXXXXX)
-            val fromQuery = Regex("code=([0-9]{6})").find(text)?.groupValues?.getOrNull(1)
-            val fromDash = if (text.contains("savakid", ignoreCase = true) || text.trim().length <= 9) {
-                Regex("\\b([0-9]{3})[-\\s]?([0-9]{3})\\b").find(text)?.let { it.groupValues[1] + it.groupValues[2] }
+            val fromQuery = Regex("code=([A-Za-z0-9-]{6,16})").find(text)?.groupValues?.getOrNull(1)?.filter { it.isLetterOrDigit() }?.uppercase()
+            val fromDash = if (text.contains("savakid", ignoreCase = true) || text.trim().length <= 16) {
+                Regex("\\b([A-Za-z0-9]{4})[-\\s]?([A-Za-z0-9]{4})[-\\s]?([A-Za-z0-9]{4})\\b").find(text)?.let { (it.groupValues[1] + it.groupValues[2] + it.groupValues[3]).uppercase() } ?: Regex("\\b([0-9]{3})[-\\s]?([0-9]{3})\\b").find(text)?.let { it.groupValues[1] + it.groupValues[2] }
             } else null
             val found = fromQuery ?: fromDash
-            if (!found.isNullOrBlank() && found.length == 6) {
+            if (!found.isNullOrBlank() && found.length in 6..16) {
                 detectedPairingCode = found
             }
         }
     }
 
     private fun formatCode(digits: String): String =
-        if (digits.length == 6) "${digits.substring(0, 3)}-${digits.substring(3)}" else digits
+        when (digits.length) { 12 -> "${digits.substring(0, 4)}-${digits.substring(4, 8)}-${digits.substring(8)}"; 6 -> "${digits.substring(0, 3)}-${digits.substring(3)}"; else -> digits }
 
     private fun startExpressInstallFlow() {
         if (busy) return
